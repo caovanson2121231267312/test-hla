@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H'LADA - Châm da an lành</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e8c2ca;
+            --secondary-color: #f5e9e9;
+            --accent-color: #a67c94;
+            --dark-color: #8a6a7c;
+            --light-color: #f9f3f5;
+            --text-color: #333;
+            --heading-font: 'Playfair Display', serif;
+            --body-font: 'Quicksand', sans-serif;
+        }
+        
+        body {
+            font-family: var(--body-font);
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-color: var(--light-color);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--heading-font);
+            color: var(--dark-color);
+        }
+        
+        .navbar-brand {
+            font-family: var(--heading-font);
+            font-weight: 600;
+            font-size: 1.8rem;
+            color: var(--dark-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7)), url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            padding: 100px 0;
+            margin-top: 76px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--dark-color);
+            border-color: var(--dark-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .philosophy-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+        
+        .philosophy-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .philosophy-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .doctor-section {
+            background-color: var(--secondary-color);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 0;
+        }
+        
+        .doctor-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .product-price {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+        
+        .commitment-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 80px 0;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .commitment-text {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--dark-color);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-title {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .footer-list li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-list a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-list a:hover {
+            color: var(--primary-color);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 0 30px 30px 0;
+            font-weight: 500;
+        }
+        
+        .payment-icons i {
+            font-size: 2rem;
+            margin-right: 10px;
+            color: #ddd;
+        }
+        
+        .dropdown-menu {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dropdown-item {
+            padding: 10px 20px;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .dropdown-submenu {
+            position: relative;
+        }
+        
+        .dropdown-submenu>.dropdown-menu {
+            top: 0;
+            left: 100%;
+            margin-top: -10px;
+            margin-left: -1px;
+            border-radius: 10px;
+        }
+        
+        .dropdown-submenu:hover>.dropdown-menu {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .doctor-section {
+                padding: 30px 20px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input, .newsletter-btn {
+                width: 100%;
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">H'LADA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Trang chủ</a>
+                    </li>
+                    
+                    <!-- Multi-level dropdown menu -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="productsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Sản phẩm
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+                            <li><a class="dropdown-item" href="#products">Sản phẩm nổi bật</a></li>
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Chăm sóc da mặt</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Sữa rửa mặt</a></li>
+                                    <li><a class="dropdown-item" href="#">Toner & Nước hoa hồng</a></li>
+                                    <li><a class="dropdown-item" href="#">Serum & Tinh chất</a></li>
+                                    <li><a class="dropdown-item" href="#">Kem dưỡng ẩm</a></li>
+                                    <li><a class="dropdown-item" href="#">Mặt nạ</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Chăm sóc body</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Sữa tắm & Dầu gội</a></li>
+                                    <li><a class="dropdown-item" href="#">Kem dưỡng thể</a></li>
+                                    <li><a class="dropdown-item" href="#">Tẩy tế bào chết</a></li>
+                                </ul>
+                            </li>
+                            <li><a class="dropdown-item" href="#">Combo sản phẩm</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Sản phẩm mới</a></li>
+                            <li><a class="dropdown-item" href="#">Bán chạy nhất</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#philosophy">Triết lý</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#doctor">Bác sĩ khuyến dùng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Liên hệ</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-primary" href="#products">Mua ngay</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">H'LADA<br><span class="text-accent">Châm da an lành</span></h1>
+                    <p class="hero-subtitle">Vẻ đẹp bắt đầu từ sự an tâm. Khám phá bộ sưu tập chăm sóc da dịu nhẹ, được thiết kế để nuôi dưỡng làn da của bạn từ sâu bên trong.</p>
+                    <a href="#products" class="btn btn-primary">Khám phá H'LADA</a>
+                </div>
+                <div class="col-lg-6">
+                    <!-- Hero image placeholder -->
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="H'LADA Products" class="img-fluid rounded shadow" style="max-height: 400px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Triết lý châm da an lành</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Dịu nhẹ cho làn da</h3>
+                        <p>Không gây kích ứng - dùng được lâu dài. Sản phẩm của chúng tôi được phát triển với công thức dịu nhẹ, phù hợp với mọi loại da kể cả da nhạy cảm.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h3>Thư giãn cho cơ thể</h3>
+                        <p>Chăm da là những phút giây thư giãn và nghỉ ngơi. Mỗi lần sử dụng sản phẩm H'LADA là một liệu pháp thư giãn cho cả tâm trí và cơ thể.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>An yên cho tâm trí</h3>
+                        <p>Không áp lực - an tâm lựa chọn. Chúng tôi cam kết sự minh bạch về thành phần và hiệu quả, giúp bạn an tâm trên hành trình chăm sóc da.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Recommendation -->
+    <section id="doctor" class="doctor-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dr. Ngọc Lan" class="doctor-img">
+                </div>
+                <div class="col-md-9">
+                    <h2 class="mb-3">Bác sĩ khuyến dùng</h2>
+                    <p class="lead">"Làn da khỏe cần sự dịu nhẹ và an toàn lâu dài. Tôi đánh giá cao triết lý châm da an lành của H'LADA - một thương hiệu hướng đến sự an tâm, hạn chế kích ứng và phù hợp cho phụ nữ sử dụng thường xuyên."</p>
+                    <div class="mt-4">
+                        <h4 class="mb-0">Dr. Ngọc Lan</h4>
+                        <p class="text-muted">Chuyên khoa Da liễu - hơn 10 năm kinh nghiệm</p>
+                        <a href="#contact" class="btn btn-outline-dark">Được tư vấn bởi chuyên gia da liễu</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Sản phẩm nổi bật</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tinh Thảo An Miền" class="product-img">
+                        <div class="p-4">
+                            <h4>Tinh Thảo An Miền</h4>
+                            <p class="text-muted">Đặc trị mẩn đỏ, giảm viêm - thư giãn da</p>
+                            <p class="product-price">420.000₫</p>
+                            <div class="d-flex justify-content-between mt-3">
+                                <a href="#" class="btn btn-outline-secondary">Xem chi tiết</a>
+                                <a href="#" class="btn btn-primary">Thêm vào giỏ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1556228578-9c360e1d458d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sữa Tắm Dịu Nhẹ" class="product-img">
+                        <div class="p-4">
+                            <h4>Sữa Tắm Dịu Nhẹ</h4>
+                            <p class="text-muted">Chăm sóc da body - thư giãn tinh thần</p>
+                            <p class="product-price">220.000₫</p>
+                            <div class="d-flex justify-content-between mt-3">
+                                <a href="#" class="btn btn-outline-secondary">Xem chi tiết</a>
+                                <a href="#" class="btn btn-primary">Thêm vào giỏ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kem Dưỡng Ẩm Body" class="product-img">
+                        <div class="p-4">
+                            <h4>Kem Dưỡng Ẩm Body</h4>
+                            <p class="text-muted">Dưỡng ẩm sâu - mềm mại tức thì</p>
+                            <p class="product-price">360.000₫</p>
+                            <div class="d-flex justify-content-between mt-3">
+                                <a href="#" class="btn btn-outline-secondary">Xem chi tiết</a>
+                                <a href="#" class="btn btn-primary">Thêm vào giỏ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commitment Section -->
+    <section class="commitment-section">
+        <div class="container">
+            <p class="commitment-text">"Chăm sóc da là cách bạn yêu thương chính mình."</p>
+            <div class="mt-5">
+                <h3 class="mb-4">Cam kết từ H'LADA</h3>
+                <div class="row justify-content-center">
+                    <div class="col-md-3 col-6 text-center mb-4">
+                        <i class="fas fa-leaf fa-2x mb-3" style="color: white;"></i>
+                        <p>Thành phần thiên nhiên</p>
+                    </div>
+                    <div class="col-md-3 col-6 text-center mb-4">
+                        <i class="fas fa-ban fa-2x mb-3" style="color: white;"></i>
+                        <p>Không paraben</p>
+                    </div>
+                    <div class="col-md-3 col-6 text-center mb-4">
+                        <i class="fas fa-flask fa-2x mb-3" style="color: white;"></i>
+                        <p>Kiểm nghiệm lâm sàng</p>
+                    </div>
+                    <div class="col-md-3 col-6 text-center mb-4">
+                        <i class="fas fa-recycle fa-2x mb-3" style="color: white;"></i>
+                        <p>Bao bì thân thiện</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="navbar-brand mb-3">H'LADA</h3>
+                    <p>Thương hiệu mỹ phẩm chăm sóc da với triết lý "châm da an lành", mang đến sự dịu nhẹ và an tâm cho làn da phụ nữ Việt.</p>
+                    <div class="newsletter-form mt-4">
+                        <input type="email" class="newsletter-input" placeholder="email@website.com">
+                        <button class="newsletter-btn">Đăng ký ngay</button>
+                    </div>
+                    <p class="small">Đăng ký nhận ưu đãi và thông tin mới nhất từ H'LADA</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Sản phẩm</h5>
+                    <ul class="footer-list">
+                        <li><a href="#">Sữa tắm dịu nhẹ</a></li>
+                        <li><a href="#">Tinh thảo an miền</a></li>
+                        <li><a href="#">Kem dưỡng ẩm</a></li>
+                        <li><a href="#">Serum dưỡng da</a></li>
+                        <li><a href="#">Combo sản phẩm</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Câu chuyện</h5>
+                    <ul class="footer-list">
+                        <li><a href="#">Về H'LADA</a></li>
+                        <li><a href="#">Triết lý thương hiệu</a></li>
+                        <li><a href="#">Chuyên gia tư vấn</a></li>
+                        <li><a href="#">Tạp chí làm đẹp</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Chính sách</h5>
+                    <ul class="footer-list">
+                        <li><a href="#">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#">Chính sách vận chuyển</a></li>
+                        <li><a href="#">Phương thức thanh toán</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Kết nối</h5>
+                    <ul class="footer-list">
+                        <li><a href="#"><i class="fab fa-facebook me-2"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram me-2"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-youtube me-2"></i> YouTube</a></li>
+                        <li><a href="#"><i class="fab fa-tiktok me-2"></i> TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="row pt-4 border-top border-light">
+                <div class="col-md-6">
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fab fa-cc-amazon-pay"></i>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Tư vấn bởi chuyên gia da liễu</p>
+                    <p class="small">© 2023 H'LADA. Tất cả các quyền được bảo lưu.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS for dropdown submenu -->
+    <script>
+        // Initialize Bootstrap dropdowns
+        var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'))
+        var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+            return new bootstrap.Dropdown(dropdownToggleEl)
+        });
+        
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add hover effect to dropdown submenus
+        document.querySelectorAll('.dropdown-submenu').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.querySelector('.dropdown-menu').style.display = 'block';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.querySelector('.dropdown-menu').style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

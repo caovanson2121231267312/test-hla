@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H'LADA - Mỹ phẩm thiên nhiên an lành</title>
+    
+    <!-- Bootstrap Grid -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Fonts - Beautiful curved Quicksand + DM Sans for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Roboto+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Menu Overlay -->
+    <div class="menu-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="#" class="navbar-brand">
+                <img src="assets/images/logo.png" alt="H'LADA Logo" class="brand-logo">
+            </a>
+            
+            <ul class="nav-menu">
+                <li class="nav-item has-dropdown">
+                    <a href="#products" class="nav-link">
+                        Sản Phẩm
+                        <i class="bi bi-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-droplet-fill"></i>
+                            <div>
+                                <strong>Chăm Sóc Da Mặt</strong>
+                                <span>Kem dưỡng, serum, toner</span>
+                            </div>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-flower1"></i>
+                            <div>
+                                <strong>Chăm Sóc Body</strong>
+                                <span>Sữa tắm, kem body, scrub</span>
+                            </div>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-stars"></i>
+                            <div>
+                                <strong>Tinh Dầu Thiên Nhiên</strong>
+                                <span>Tinh dầu thư giãn, massage</span>
+                            </div>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="bi bi-gift-fill"></i>
+                            <div>
+                                <strong>Quà Tặng Cao Cấp</strong>
+                                <span>Set quà tặng đặc biệt</span>
+                            </div>
+                        </a>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="#philosophy" class="nav-link">Triết Lý</a></li>
+                <li class="nav-item"><a href="#doctor" class="nav-link">Bác Sĩ Khuyên Dùng</a></li>
+                <li class="nav-item"><a href="#testimonials" class="nav-link">Đánh Giá</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Liên Hệ</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <button class="nav-icon search-icon" aria-label="Tìm kiếm">
+                    <i class="bi bi-search"></i>
+                </button>
+                <button class="nav-icon notification-icon" aria-label="Thông báo">
+                    <i class="bi bi-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <button class="nav-icon cart-icon" aria-label="Giỏ hàng">
+                    <i class="bi bi-bag"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Modal -->
+    <div class="search-modal">
+        <div class="search-modal-content">
+            <button class="search-close" aria-label="Đóng">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Tìm kiếm sản phẩm...">
+            </div>
+            <div class="search-suggestions">
+                <h4>Gợi ý tìm kiếm</h4>
+                <div class="suggestion-tags">
+                    <span class="tag">Tinh dầu lavender</span>
+                    <span class="tag">Kem dưỡng ẩm</span>
+                    <span class="tag">Sữa tắm thiên nhiên</span>
+                    <span class="tag">Set quà tặng</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel">
+        <div class="notification-header">
+            <h4>Thông Báo</h4>
+            <button class="notification-close" aria-label="Đóng">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="notification-list">
+            <div class="notification-item unread">
+                <div class="notification-icon">
+                    <i class="bi bi-gift-fill"></i>
+                </div>
+                <div class="notification-content">
+                    <h5>Ưu đãi đặc biệt</h5>
+                    <p>Giảm 20% cho đơn hàng đầu tiên!</p>
+                    <span class="notification-time">5 phút trước</span>
+                </div>
+            </div>
+            <div class="notification-item">
+                <div class="notification-icon">
+                    <i class="bi bi-truck"></i>
+                </div>
+                <div class="notification-content">
+                    <h5>Đơn hàng đang giao</h5>
+                    <p>Đơn hàng #12345 đang trên đường đến bạn</p>
+                    <span class="notification-time">2 giờ trước</span>
+                </div>
+            </div>
+            <div class="notification-item">
+                <div class="notification-icon">
+                    <i class="bi bi-star-fill"></i>
+                </div>
+                <div class="notification-content">
+                    <h5>Sản phẩm mới</h5>
+                    <p>Khám phá bộ sưu tập mới nhất của chúng tôi</p>
+                    <span class="notification-time">1 ngày trước</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Panel -->
+    <div class="cart-panel">
+        <div class="cart-header">
+            <h4>Giỏ Hàng</h4>
+            <button class="cart-close" aria-label="Đóng">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="cart-empty">
+            <i class="bi bi-bag-x"></i>
+            <p>Giỏ hàng của bạn đang trống</p>
+            <a href="#products" class="btn btn-primary">Mua sắm ngay</a>
+        </div>
+        <div class="cart-items" style="display: none;">
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-footer" style="display: none;">
+            <div class="cart-total">
+                <span>Tổng cộng:</span>
+                <span class="total-amount">0đ</span>
+            </div>
+            <button class="btn btn-primary btn-checkout">Thanh toán</button>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero-section">
+        <!-- Background Image with overlay -->
+        <div class="hero-bg-image">
+            <!-- <img src="assets/images/Gemini_Generated_Image_mzi8yemzi8yemzi8.png" alt="Natural Background" class="bg-img"> -->
+            <div class="hero-overlay"></div>
+        </div>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="hero-subtitle" data-aos="fade-up">Thương hiệu mỹ phẩm thiên nhiên</span>
+                    <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
+                        Vẻ Đẹp <span class="highlight">An Lành</span><br>
+                        Từ Thiên Nhiên
+                    </h1>
+                    <p class="hero-description" data-aos="fade-up" data-aos-delay="200">
+                        Khám phá bộ sưu tập mỹ phẩm cao cấp từ thiên nhiên, mang đến sự dịu nhẹ cho làn da, thư giãn cho cơ thể và an yên cho tâm trí.
+                    </p>
+                    
+                    <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
+                        <a href="#products" class="btn btn-primary pulse-btn">
+                            <span>Khám Phá Ngay</span>
+                            <i class="bi bi-arrow-right-circle-fill"></i>
+                        </a>
+                        <a href="#products" class="btn btn-secondary">
+                            <span>Mua Ngay</span>
+                            <i class="bi bi-bag-check-fill"></i>
+                        </a>
+                    </div>
+
+                    <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Thiên Nhiên</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-number">15K+</div>
+                            <div class="stat-label">Khách Hàng</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-number">5⭐</div>
+                            <div class="stat-label">Đánh Giá</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-image" data-aos="fade-left" data-aos-delay="200">
+                    <div class="hero-image-wrapper">
+                        <!-- Hero image placeholder -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Particles effect -->
+        <div class="hero-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="philosophy-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="title-accent">Triết Lý</span>
+                Chăm Da
+            </h2>
+            
+            <div class="philosophy-grid">
+                <div class="philosophy-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-icon">
+                        <i class="bi bi-flower1"></i>
+                    </div>
+                    <h3 class="card-title">Dịu Nhẹ Cho Làn Da</h3>
+                    <p class="card-text">
+                        Công thức thuần chay, không gây kích ứng, dung hòa vẻ đẹp bền vững với thành phần 100% từ thiên nhiên.
+                    </p>
+                    <div class="card-decoration"></div>
+                </div>
+                
+                <div class="philosophy-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-icon">
+                        <i class="bi bi-droplet"></i>
+                    </div>
+                    <h3 class="card-title">Thư Giãn Cho Cơ Thể</h3>
+                    <p class="card-text">
+                        Hương thơm thảo mộc tự nhiên giúp thư giãn sâu, mang đến cảm giác như đang tận hưởng liệu pháp spa tại nhà.
+                    </p>
+                    <div class="card-decoration"></div>
+                </div>
+                
+                <div class="philosophy-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-icon">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                    <h3 class="card-title">An Yên Cho Tâm Trí</h3>
+                    <p class="card-text">
+                        Đẹp không áp lực. Sản phẩm được kiểm định an toàn tuyệt đối, mang đến sự an tâm tuyệt đối khi sử dụng.
+                    </p>
+                    <div class="card-decoration"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Recommendation Section -->
+    <div class="container">
+        <div class="doctor-section">
+            <div class="row g-0"> <div class="col-lg-7 col-md-6">
+                    <div class="content-box">
+                        <h2 class="section-title">Bác sĩ khuyên dùng</h2>
+                        
+                        <div class="quote-icon">"</div>
+                        
+                        <p class="quote-text">
+                            Làn da khỏe cần sự dịu nhẹ và an toàn lâu dài. <br>
+                            Tôi đánh giá cao triết lý chăm sóc da an lành của nhãn hàng. 
+                            Tập trung vào tính năng an tâm, hạn chế kích ứng và 
+                            phù hợp cho phụ nữ sử dụng thường xuyên.
+                            <span class="quote-icon" style="font-size: 1.5rem">"</span>
+                        </p>
+
+                        <div>
+                            <h3 class="doctor-name">Dr. Ngoc Lan</h3>
+                            <p class="doctor-title">Chuyên khoa Da liễu – Hơn 10 năm kinh nghiệm</p>
+                        </div>
+
+                        <a href="#" class="btn btn-consult">
+                            <i class="bi bi-chat-dots"></i> Được tư vấn bởi chuyên gia
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 col-md-6">
+                    <!-- <div class="doctor-img-container">
+                        </div> -->
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="title-accent">Sản Phẩm</span>
+                Nổi Bật
+            </h2>
+            
+            <div class="swiper products-slider">
+                <div class="swiper-wrapper">
+                    <!-- Product 1 -->
+                    <div class="swiper-slide">
+                        <div class="product-card">
+                            <div class="product-badge">Bán Chạy</div>
+                            <div class="product-image">
+                                <img src="https://suckhoedoisong.qltns.mediacdn.vn/Images/thaibinh/2018/03/25/nuoc-hoa-Jadore-LOr-Eau-De-Parfum.jpg" alt="Tinh Thảo An Miên">
+                                <button class="btn-wishlist" aria-label="Thêm vào yêu thích">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">Tinh Dầu Thiên Nhiên</span>
+                                <h3 class="product-title">Tinh Thảo An Miên</h3>
+                                <p class="product-description">Dưỡng sâu thư giãn, mang đến giấc ngủ ngon với hương lavender tự nhiên</p>
+                                
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                    </div>
+                                    <span class="rating-text">5.0 (128)</span>
+                                </div>
+
+                                <div class="product-footer">
+                                    <div class="product-price">
+                                        <span class="price-current">420.000đ</span>
+                                        <span class="price-old">500.000đ</span>
+                                    </div>
+                                    <button class="btn-add-cart">
+                                        <i class="bi bi-bag-plus"></i>
+                                        <span>Thêm</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="swiper-slide">
+                        <div class="product-card">
+                            <div class="product-badge new">Mới</div>
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=2574&auto=format&fit=crop" alt="Sữa Tắm Dịu Nhẹ">
+                                <button class="btn-wishlist" aria-label="Thêm vào yêu thích">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">Chăm Sóc Body</span>
+                                <h3 class="product-title">Sữa Tắm Dịu Nhẹ</h3>
+                                <p class="product-description">Làm sạch nhẹ nhàng không gây khô da với chiết xuất hoa hồng</p>
+                                
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+                                    </div>
+                                    <span class="rating-text">4.8 (95)</span>
+                                </div>
+
+                                <div class="product-footer">
+                                    <div class="product-price">
+                                        <span class="price-current">220.000đ</span>
+                                    </div>
+                                    <button class="btn-add-cart">
+                                        <i class="bi bi-bag-plus"></i>
+                                        <span>Thêm</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="swiper-slide">
+                        <div class="product-card">
+                            <div class="product-badge hot">Hot</div>
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?q=80&w=2680&auto=format&fit=crop" alt="Kem Dưỡng Body">
+                                <button class="btn-wishlist" aria-label="Thêm vào yêu thích">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">Dưỡng Thể Cao Cấp</span>
+                                <h3 class="product-title">Kem Dưỡng Ẩm Body</h3>
+                                <p class="product-description">Thu nhỏ lỗ chân lông, da mịn màng căng bóng với vitamin E</p>
+                                
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                    </div>
+                                    <span class="rating-text">5.0 (156)</span>
+                                </div>
+
+                                <div class="product-footer">
+                                    <div class="product-price">
+                                        <span class="price-current">360.000đ</span>
+                                        <span class="price-old">400.000đ</span>
+                                    </div>
+                                    <button class="btn-add-cart">
+                                        <i class="bi bi-bag-plus"></i>
+                                        <span>Thêm</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="swiper-slide">
+                        <div class="product-card">
+                            <div class="product-badge special">Đặc Biệt</div>
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=2680&auto=format&fit=crop" alt="Set Quà Tặng">
+                                <button class="btn-wishlist" aria-label="Thêm vào yêu thích">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">Bộ Sưu Tập</span>
+                                <h3 class="product-title">Set Quà Tặng Cao Cấp</h3>
+                                <p class="product-description">Bộ sưu tập đầy đủ chăm sóc da mặt và body cho làn da hoàn hảo</p>
+                                
+                                <div class="product-rating">
+                                    <div class="stars">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                    </div>
+                                    <span class="rating-text">5.0 (89)</span>
+                                </div>
+
+                                <div class="product-footer">
+                                    <div class="product-price">
+                                        <span class="price-current">1.250.000đ</span>
+                                        <span class="price-old">1.500.000đ</span>
+                                    </div>
+                                    <button class="btn-add-cart">
+                                        <i class="bi bi-bag-plus"></i>
+                                        <span>Thêm</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="commitment-section">
+        <div class="container" bis_skin_checked="1">
+            <div class="row align-items-center" bis_skin_checked="1">
+                
+                <div class="col-lg-6 col-md-12 mb-4 mb-lg-0" bis_skin_checked="1">
+                    <h3 class="sub-heading">Cam kết từ H'LADA</h3>
+                    
+                    <div style="position: relative; display: inline-block;" bis_skin_checked="1">
+                        <span class="quote-mark-start">"</span>
+                        <h2 class="main-quote">
+                            Chăm sóc da là cách bạn <br> 
+                            yêu thương chính mình.
+                            <span class="quote-mark-end">"</span>
+                        </h2>
+                    </div>
+
+                    <ul class="commitment-list">
+                        <li>Phụ nữ yêu bản thân nhẹ nhàng</li>
+                        <li>Vẻ đẹp an toàn</li>
+                        <li>Chọn vẻ đẹp bền vững</li>
+                    </ul>
+
+                    <a href="#" class="btn-custom">Tìm hiểu thêm</a>
+                </div>
+
+                <div class="col-lg-6 col-md-12" bis_skin_checked="1">
+                    <div class="image-wrapper" bis_skin_checked="1">
+                        <!-- <img src="https://img.freepik.com/free-photo/young-woman-looking-down-touching-her-shoulder_144627-74212.jpg?w=740&amp;t=st=1704816500" alt="Woman Skincare" class="hero-image rounded-4"> -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="title-accent">Khách Hàng</span>
+                Nói Gì Về Chúng Tôi
+            </h2>
+            
+            <div class="swiper testimonials-slider">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Chị Thanh Hương" class="author-avatar">
+                                <div class="author-info">
+                                    <h4>Chị Thanh Hương</h4>
+                                    <p>Khách hàng thân thiết</p>
+                                </div>
+                                <div class="testimonial-stars">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">
+                                Tôi đã thử nhiều thương hiệu mỹ phẩm thiên nhiên, nhưng H'LADA thực sự khác biệt. Da tôi từ nhạy cảm đã trở nên khỏe mạnh và rạng rỡ chỉ sau 2 tuần sử dụng.
+                            </p>
+                            <div class="testimonial-footer">
+                                <span class="verified-badge">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    Đã mua hàng
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Chị Minh Anh" class="author-avatar">
+                                <div class="author-info">
+                                    <h4>Chị Minh Anh</h4>
+                                    <p>Khách hàng VIP</p>
+                                </div>
+                                <div class="testimonial-stars">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">
+                                Sản phẩm H'LADA không chỉ tốt cho làn da mà còn thân thiện với môi trường. Tôi yêu thích cách họ chăm sóc từng chi tiết nhỏ, từ bao bì đến thành phần.
+                            </p>
+                            <div class="testimonial-footer">
+                                <span class="verified-badge">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    Đã mua hàng
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Chị Thu Hà" class="author-avatar">
+                                <div class="author-info">
+                                    <h4>Chị Thu Hà</h4>
+                                    <p>Khách hàng mới</p>
+                                </div>
+                                <div class="testimonial-stars">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">
+                                Là người có làn da khô và nhạy cảm, tôi rất khó tính trong việc chọn mỹ phẩm. Nhưng H'LADA đã chinh phục tôi ngay từ lần dùng đầu tiên.
+                            </p>
+                            <div class="testimonial-footer">
+                                <span class="verified-badge">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    Đã mua hàng
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://randomuser.me/api/portraits/women/55.jpg" alt="Chị Lan Anh" class="author-avatar">
+                                <div class="author-info">
+                                    <h4>Chị Lan Anh</h4>
+                                    <p>Khách hàng thường xuyên</p>
+                                </div>
+                                <div class="testimonial-stars">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">
+                                Tôi rất hài lòng với chất lượng sản phẩm và dịch vụ của H'LADA. Đội ngũ tư vấn rất nhiệt tình, giao hàng nhanh chóng.
+                            </p>
+                            <div class="testimonial-footer">
+                                <span class="verified-badge">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    Đã mua hàng
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content" data-aos="zoom-in">
+                <img src="assets/images/logo.png" alt="H'LADA Logo" class="newsletter-logo">
+                <h2 class="newsletter-title">Đăng ký nhận ưu đãi</h2>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="email@website.com" required>
+                    <button type="submit" class="btn-newsletter">
+                        <span>Đăng ký ngay</span>
+                    </button>
+                </form>
+                <div class="payment-icons">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/MasterCard_Logo.svg/200px-MasterCard_Logo.svg.png" alt="Mastercard" class="payment-icon">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/200px-Visa_Inc._logo.svg.png" alt="Visa" class="payment-icon">
+                    <img src="https://upload.wikimedia.org/wikipedia/vi/f/fe/Logo_JCB.svg" alt="JCB" class="payment-icon">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-brand">
+                        <img src="assets/images/logo.png" alt="H'LADA Logo" class="footer-logo">
+                    </div>
+                    <p class="footer-text">
+                        Thương hiệu mỹ phẩm thiên nhiên cao cấp, mang đến vẻ đẹp an lành từ sự an tâm và thư thái.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="TikTok">
+                            <i class="bi bi-tiktok"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-title">Sản Phẩm</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Chăm sóc da mặt</a></li>
+                        <li><a href="#">Chăm sóc body</a></li>
+                        <li><a href="#">Tinh dầu thiên nhiên</a></li>
+                        <li><a href="#">Quà tặng cao cấp</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-title">Hỗ Trợ</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Câu hỏi thường gặp</a></li>
+                        <li><a href="#">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-title">Thanh Toán & Bảo Mật</h3>
+                    <div class="payment-methods">
+                        <div class="payment-item">
+                            <i class="bi bi-credit-card-2-front-fill"></i>
+                            <span>Visa/Mastercard</span>
+                        </div>
+                        <div class="payment-item">
+                            <i class="bi bi-paypal"></i>
+                            <span>PayPal</span>
+                        </div>
+                        <div class="payment-item">
+                            <i class="bi bi-bank"></i>
+                            <span>Chuyển khoản</span>
+                        </div>
+                        <div class="payment-item">
+                            <i class="bi bi-cash-coin"></i>
+                            <span>COD</span>
+                        </div>
+                    </div>
+                    <div class="security-badges">
+                        <div class="security-item">
+                            <i class="bi bi-shield-fill-check"></i>
+                            <span>Bảo mật SSL</span>
+                        </div>
+                        <div class="security-item">
+                            <i class="bi bi-lock-fill"></i>
+                            <span>Mã hóa dữ liệu</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="copyright">© 2024 H'LADA Cosmetic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
