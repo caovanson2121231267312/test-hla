@@ -792,6 +792,7 @@ a {
 .btn-primary {
     background: linear-gradient(135deg, var(--primary-green), #6a9562);
     color: white;
+    border: none;
     box-shadow: 0 8px 24px rgba(123, 166, 114, 0.25);
 }
 
