@@ -10,7 +10,7 @@
     
     <!-- Fonts - Beautiful curved Quicksand + DM Sans for body -->
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Roboto+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     
@@ -260,86 +260,39 @@
     </section>
 
     <!-- Philosophy Section -->
-    <section id="philosophy" class="philosophy-section">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-up">
-                <span class="title-accent">Triết Lý</span>
-                Chăm Da
-            </h2>
-            
-            <div class="philosophy-grid">
-                <div class="philosophy-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card-icon">
-                        <i class="bi bi-flower1"></i>
-                    </div>
-                    <h3 class="card-title">Dịu Nhẹ Cho Làn Da</h3>
-                    <p class="card-text">
-                        Công thức thuần chay, không gây kích ứng, dung hòa vẻ đẹp bền vững với thành phần 100% từ thiên nhiên.
-                    </p>
-                    <div class="card-decoration"></div>
-                </div>
+    <section class="philosophy-section">
+        <div class="container text-center">
+            <h2 class="main-title">Triết lý chăm da an lành</h2>
+
+            <div class="row justify-content-center">
                 
-                <div class="philosophy-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="card-icon">
-                        <i class="bi bi-droplet"></i>
-                    </div>
-                    <h3 class="card-title">Thư Giãn Cho Cơ Thể</h3>
-                    <p class="card-text">
-                        Hương thơm thảo mộc tự nhiên giúp thư giãn sâu, mang đến cảm giác như đang tận hưởng liệu pháp spa tại nhà.
-                    </p>
-                    <div class="card-decoration"></div>
-                </div>
-                
-                <div class="philosophy-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="card-icon">
-                        <i class="bi bi-stars"></i>
-                    </div>
-                    <h3 class="card-title">An Yên Cho Tâm Trí</h3>
-                    <p class="card-text">
-                        Đẹp không áp lực. Sản phẩm được kiểm định an toàn tuyệt đối, mang đến sự an tâm tuyệt đối khi sử dụng.
-                    </p>
-                    <div class="card-decoration"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Doctor Recommendation Section -->
-    <div class="container">
-        <div class="doctor-section">
-            <div class="row g-0"> <div class="col-lg-7 col-md-6">
-                    <div class="content-box">
-                        <h2 class="section-title t">Bác sĩ khuyên dùng</h2>
-                        
-                        <div class="quote-icon">"</div>
-                        
-                        <p class="quote-text">
-                            Làn da khỏe cần sự dịu nhẹ và an toàn lâu dài. <br>
-                            Tôi đánh giá cao triết lý chăm sóc da an lành của nhãn hàng. 
-                            Tập trung vào tính năng an tâm, hạn chế kích ứng và 
-                            phù hợp cho phụ nữ sử dụng thường xuyên.
-                            <span class="quote-icon" style="font-size: 1.5rem">"</span>
-                        </p>
-
-                        <div>
-                            <h3 class="doctor-name">Dr. Ngoc Lan</h3>
-                            <p class="doctor-title">Chuyên khoa Da liễu – Hơn 10 năm kinh nghiệm</p>
-                        </div>
-
-                        <a href="#" class="btn btn-consult">
-                            <i class="bi bi-chat-dots"></i> Được tư vấn bởi chuyên gia
-                        </a>
+                <div class="col-md-4 mb-4 mb-md-0 border-end-custom">
+                    <div class="feature-box">
+                        <img src="assets/images/icon1.png" alt="Dịu nhẹ" class="feature-icon">
+                        <h3 class="feature-title">Dịu nhẹ cho làn da</h3>
+                        <p class="feature-desc">Không gây kích ứng – dùng được lâu dài</p>
                     </div>
                 </div>
 
-                <div class="col-lg-5 col-md-6">
-                    <!-- <div class="doctor-img-container">
-                        </div> -->
+                <div class="col-md-4 mb-4 mb-md-0 border-end-custom">
+                    <div class="feature-box">
+                        <img src="assets/images/icon2.png" alt="Thư giãn" class="feature-icon">
+                        <h3 class="feature-title">Thư giãn cho cơ thể</h3>
+                        <p class="feature-desc">Chăm da là một nghi thức nghỉ ngơi</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <img src="assets/images/icon3.png" alt="An yên" class="feature-icon">
+                        <h3 class="feature-title">An yên cho tâm trí</h3>
+                        <p class="feature-desc">Đẹp không áp lực – an tâm khi dùng mỗi ngày</p>
+                    </div>
                 </div>
 
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- Products Section -->
     <section id="products" class="products-section">
@@ -511,181 +464,377 @@
                     </div>
                 </div>
                 
-                <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev"></div>
+                <!-- <div class="swiper-button-next"></div> -->
+                <!-- <div class="swiper-button-prev"></div> -->
                 <div class="swiper-pagination"></div>
             </div>
         </div>
     </section>
 
-    
-    <section class="commitment-section">
-        <div class="container" bis_skin_checked="1">
-            <div class="row align-items-center" bis_skin_checked="1">
-                
-                <div class="col-lg-6 col-md-12 mb-4 mb-lg-0" bis_skin_checked="1">
-                    <h3 class="sub-heading">Cam kết từ H'LADA</h3>
-                    
-                    <div style="position: relative; display: inline-block;" bis_skin_checked="1">
-                        <span class="quote-mark-start">"</span>
-                        <h2 class="main-quote">
-                            Chăm sóc da là cách bạn <br> 
-                            yêu thương chính mình.
-                            <span class="quote-mark-end">"</span>
-                        </h2>
-                    </div>
-
-                    <ul class="commitment-list">
-                        <li>Phụ nữ yêu bản thân nhẹ nhàng</li>
-                        <li>Vẻ đẹp an toàn</li>
-                        <li>Chọn vẻ đẹp bền vững</li>
-                    </ul>
-
-                    <a href="#" class="btn-custom">Tìm hiểu thêm</a>
-                </div>
-
-                <div class="col-lg-6 col-md-12" bis_skin_checked="1">
-                    <div class="image-wrapper" bis_skin_checked="1">
-                        <!-- <img src="https://img.freepik.com/free-photo/young-woman-looking-down-touching-her-shoulder_144627-74212.jpg?w=740&amp;t=st=1704816500" alt="Woman Skincare" class="hero-image rounded-4"> -->
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="testimonials-section">
+    <section class="certification-section">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up">
-                <span class="title-accent">Khách Hàng</span>
-                Nói Gì Về Chúng Tôi
-            </h2>
-            
-            <div class="swiper testimonials-slider">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <div class="testimonial-card">
-                            <div class="testimonial-header">
-                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Chị Thanh Hương" class="author-avatar">
-                                <div class="author-info">
-                                    <h4>Chị Thanh Hương</h4>
-                                    <p>Khách hàng thân thiết</p>
-                                </div>
-                                <div class="testimonial-stars">
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                </div>
-                            </div>
-                            <p class="testimonial-text">
-                                Tôi đã thử nhiều thương hiệu mỹ phẩm thiên nhiên, nhưng H'LADA thực sự khác biệt. Da tôi từ nhạy cảm đã trở nên khỏe mạnh và rạng rỡ chỉ sau 2 tuần sử dụng.
-                            </p>
-                            <div class="testimonial-footer">
-                                <span class="verified-badge">
-                                    <i class="bi bi-patch-check-fill"></i>
-                                    Đã mua hàng
-                                </span>
-                            </div>
-                        </div>
-                    </div>
+            <div class="section-header section-header-cer">
+                <h2>Chứng nhận H'LADA</h2>
+            </div>
 
-                    <div class="swiper-slide">
-                        <div class="testimonial-card">
-                            <div class="testimonial-header">
-                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Chị Minh Anh" class="author-avatar">
-                                <div class="author-info">
-                                    <h4>Chị Minh Anh</h4>
-                                    <p>Khách hàng VIP</p>
-                                </div>
-                                <div class="testimonial-stars">
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                </div>
-                            </div>
-                            <p class="testimonial-text">
-                                Sản phẩm H'LADA không chỉ tốt cho làn da mà còn thân thiện với môi trường. Tôi yêu thích cách họ chăm sóc từng chi tiết nhỏ, từ bao bì đến thành phần.
-                            </p>
-                            <div class="testimonial-footer">
-                                <span class="verified-badge">
-                                    <i class="bi bi-patch-check-fill"></i>
-                                    Đã mua hàng
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="swiper-slide">
-                        <div class="testimonial-card">
-                            <div class="testimonial-header">
-                                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Chị Thu Hà" class="author-avatar">
-                                <div class="author-info">
-                                    <h4>Chị Thu Hà</h4>
-                                    <p>Khách hàng mới</p>
-                                </div>
-                                <div class="testimonial-stars">
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                </div>
-                            </div>
-                            <p class="testimonial-text">
-                                Là người có làn da khô và nhạy cảm, tôi rất khó tính trong việc chọn mỹ phẩm. Nhưng H'LADA đã chinh phục tôi ngay từ lần dùng đầu tiên.
-                            </p>
-                            <div class="testimonial-footer">
-                                <span class="verified-badge">
-                                    <i class="bi bi-patch-check-fill"></i>
-                                    Đã mua hàng
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="swiper-slide">
-                        <div class="testimonial-card">
-                            <div class="testimonial-header">
-                                <img src="https://randomuser.me/api/portraits/women/55.jpg" alt="Chị Lan Anh" class="author-avatar">
-                                <div class="author-info">
-                                    <h4>Chị Lan Anh</h4>
-                                    <p>Khách hàng thường xuyên</p>
-                                </div>
-                                <div class="testimonial-stars">
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                </div>
-                            </div>
-                            <p class="testimonial-text">
-                                Tôi rất hài lòng với chất lượng sản phẩm và dịch vụ của H'LADA. Đội ngũ tư vấn rất nhiệt tình, giao hàng nhanh chóng.
-                            </p>
-                            <div class="testimonial-footer">
-                                <span class="verified-badge">
-                                    <i class="bi bi-patch-check-fill"></i>
-                                    Đã mua hàng
-                                </span>
-                            </div>
-                        </div>
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="cert-card">
+                        <!-- <div class="brand-label">
+                            Harinas <span>Gian hàng chính hãng</span>
+                        </div> -->
+                        <h3 class="cert-title">Giấy công bố<br>chứng nhận từ bộ y tế</h3>
+                        <img src="https://harinas.vn/wp-content/uploads/2025/03/z6359942453788_2a94ac82d0de4f537279e2b70135393c.jpg" alt="Sữa tắm" class="cert-image">
                     </div>
                 </div>
-                
-                <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-pagination"></div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="cert-card">
+                        <!-- <div class="brand-label">
+                            Harinas <span>Gian hàng chính hãng</span>
+                        </div> -->
+                        <h3 class="cert-title">Giấy công bố<br>chứng nhận từ bộ y tế</h3>
+                        <img src="https://harinas.vn/wp-content/uploads/2017/10/0-1.jpg" alt="Kem dưỡng ẩm" class="cert-image">
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="cert-card">
+                        <!-- <div class="brand-label">
+                            Harinas <span>Giao hàng chính hãng</span>
+                        </div> -->
+                        <h3 class="cert-title">Giấy công bố<br>chứng nhận từ bộ y tế</h3>
+                        <img src="https://harinas.vn/wp-content/uploads/2025/03/Artboard-1-copy-5.png" alt="Kem hăm" class="cert-image">
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="cert-card">
+                        <!-- <div class="brand-label">
+                            Harinas <span>Gian hàng chính hãng</span>
+                        </div> -->
+                        <h3 class="cert-title">Giấy công bố<br>chứng nhận từ bộ y tế</h3>
+                        <img src="https://harinas.vn/wp-content/uploads/2017/10/0.jpg" alt="Kem rạn da" class="cert-image">
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
+    <!-- Doctor Recommendation Section -->
+    <div class="container">
+        <div class="doctor-section">
+            <div class="row g-0"> <div class="col-lg-7 col-md-6">
+                    <div class="content-box">
+                        <h2 class="section-title t">Bác sĩ khuyên dùng</h2>
+                        
+                        <div class="quote-icon">"</div>
+                        
+                        <p class="quote-text">
+                            Làn da khỏe cần sự dịu nhẹ và an toàn lâu dài. <br>
+                            Tôi đánh giá cao triết lý chăm sóc da an lành của nhãn hàng. 
+                            Tập trung vào tính năng an tâm, hạn chế kích ứng và 
+                            phù hợp cho phụ nữ sử dụng thường xuyên.
+                            <span class="quote-icon" style="font-size: 1.5rem">"</span>
+                        </p>
+
+                        <div>
+                            <h3 class="doctor-name">Dr. Ngoc Lan</h3>
+                            <p class="doctor-title">Chuyên khoa Da liễu – Hơn 10 năm kinh nghiệm</p>
+                        </div>
+
+                        <a href="#" class="btn btn-consult">
+                            <i class="bi bi-chat-dots"></i> Được tư vấn bởi chuyên gia
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 col-md-6">
+                    <!-- <div class="doctor-img-container">
+                        </div> -->
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <section class="commitment-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll section-header-commit">
+                <h2>Cam kết từ H'LADA</h2>
+                <!-- <p class="section-subtitle">Vẻ đẹp bền vững bắt đầu từ sự chân thành</p> -->
+            </div>
+            
+            <p class="section-quote animate-on-scroll">Chăm sóc da là cách bạn yêu thương chính mình mỗi ngày.</p>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-4 col-md-6 mb-4 animate-on-scroll">
+                    <div class="commitment-card">
+                        <div class="commitment-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="commitment-text">Yêu bản thân nhẹ nhàng</h3>
+                        <p class="commitment-desc">Chúng tôi tin rằng vẻ đẹp thực sự bắt nguồn từ việc yêu thương và chấp nhận bản thân.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4 animate-on-scroll">
+                    <div class="commitment-card">
+                        <div class="commitment-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="commitment-text">Vẻ đẹp an toàn</h3>
+                        <p class="commitment-desc">Cam kết 100% thành phần tự nhiên, không chất độc hại, an toàn cho mọi loại da.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4 animate-on-scroll">
+                    <div class="commitment-card">
+                        <div class="commitment-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3 class="commitment-text">Chọn vẻ đẹp bền vững</h3>
+                        <p class="commitment-desc">Bao bì tái chế, thành phần tự nhiên, bảo vệ môi trường và tương lai bền vững.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="review-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Review từ khách hàng H'LADA</h2>
+            </div>
+
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    
+                    <div class="swiper-slide">
+                        <div class="review-box">
+                            <img src="https://harinas.vn/wp-content/uploads/2025/03/z6407677457940_c04abbd7bbc7439a0b483f4458684ddb-1-600x600.jpg" alt="Review 1" class="review-img">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="review-box">
+                            <img src="https://harinas.vn/wp-content/uploads/2025/03/z6384672478547_457ac160e49b50c3aaac6789058646de-600x600.jpg" alt="Review 2" class="review-img">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="review-box">
+                            <img src="https://harinas.vn/wp-content/uploads/2025/03/z6407677461324_98c2262d3184eab891ef09000d8a307d-1-600x600.jpg" alt="Review 3" class="review-img">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="review-box">
+                            <img src="https://harinas.vn/wp-content/uploads/2025/03/z6407677407096_23c36c502891b15b7671c939217a5259-1-600x600.jpg" alt="Review 4" class="review-img">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="review-box">
+                            <img src="https://harinas.vn/wp-content/uploads/2025/03/z6407708308546_a102ac5bd54a7e294e6f120f19821d0b-1-600x600.jpg" alt="Review 5" class="review-img">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="review-box">
+                            <img src="https://harinas.vn/wp-content/uploads/2025/03/z6407677459709_7fe0f8b0e7b049e3a6cc36d4d1b22bee-1-600x600.jpg" alt="Review 6" class="review-img">
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+
+        </div>
+    </section>
+
+
+     <section class="news-section">
+        <!-- Họa tiết trang trí -->
+        <div class="leaf-decoration leaf-1">
+            <i class="fas fa-leaf"></i>
+        </div>
+        <div class="leaf-decoration leaf-2">
+            <i class="fas fa-leaf"></i>
+        </div>
+        
+        <div class="container position-relative">
+            <div class="section-header-blog">
+                <span class="section-subtitle">Beauty Insights</span>
+                <h2 class="section-title">Khám Phá Bí Quyết Làm Đẹp Tự Nhiên</h2>
+                <p class="section-desc">
+                    Cập nhật những xu hướng, bí quyết và sản phẩm chăm sóc da từ thiên nhiên tốt nhất cho làn da của bạn.
+                </p>
+            </div>
+
+            <!-- Swiper Slider -->
+            <div class="swiper news-swiper">
+                <div class="swiper-wrapper">
+                    <!-- Card 1 -->
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="card-img-container">
+                                <span class="category-badge">CHĂM SÓC DA</span>
+                                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chăm sóc da thiên nhiên">
+                            </div>
+                            <div class="card-content">
+                                <div class="post-date">
+                                    <i class="far fa-calendar-alt"></i> 28 Tháng 5, 2024
+                                </div>
+                                <h3 class="card-title">
+                                    <a href="#">5 Loại Tinh Dầu Thiên Nhiên Cho Da Mụn Hiệu Quả Bất Ngờ</a>
+                                </h3>
+                                <p class="card-excerpt">
+                                    Khám phá các loại tinh dầu từ thiên nhiên giúp kiểm soát dầu nhờn, giảm viêm và ngăn ngừa mụn hiệu quả cho làn da sáng mịn.
+                                </p>
+                                <a href="#" class="read-more">
+                                    Đọc thêm <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="card-img-container">
+                                <span class="category-badge">TRANG ĐIỂM</span>
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Trang điểm tự nhiên">
+                            </div>
+                            <div class="card-content">
+                                <div class="post-date">
+                                    <i class="far fa-calendar-alt"></i> 25 Tháng 5, 2024
+                                </div>
+                                <h3 class="card-title">
+                                    <a href="#">Xu Hướng Makeup Clean Beauty: Đẹp Tự Nhiên, An Toàn Cho Da</a>
+                                </h3>
+                                <p class="card-excerpt">
+                                    Tìm hiểu về trào lưu makeup sử dụng thành phần sạch, không chứa hóa chất độc hại, mang lại vẻ đẹp tự nhiên và bền vững.
+                                </p>
+                                <a href="#" class="read-more">
+                                    Đọc thêm <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="card-img-container">
+                                <span class="category-badge">MẸO HAY</span>
+                                <img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mẹo làm đẹp">
+                            </div>
+                            <div class="card-content">
+                                <div class="post-date">
+                                    <i class="far fa-calendar-alt"></i> 22 Tháng 5, 2024
+                                </div>
+                                <h3 class="card-title">
+                                    <a href="#">Cách Phân Biệt Mỹ Phẩm Organic Thật - Giả Chỉ Trong 30 Giây</a>
+                                </h3>
+                                <p class="card-excerpt">
+                                    Bí quyết nhận biết sản phẩm organic chính hãng thông qua bao bì, mã vạch và thành phần để bảo vệ làn da của bạn.
+                                </p>
+                                <a href="#" class="read-more">
+                                    Đọc thêm <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="card-img-container">
+                                <span class="category-badge">DƯỠNG TÓC</span>
+                                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dưỡng tóc thiên nhiên">
+                            </div>
+                            <div class="card-content">
+                                <div class="post-date">
+                                    <i class="far fa-calendar-alt"></i> 20 Tháng 5, 2024
+                                </div>
+                                <h3 class="card-title">
+                                    <a href="#">Công Thức Ủ Tóc Từ Bơ Và Dầu Dừa Cho Mái Tóc Bóng Mượt</a>
+                                </h3>
+                                <p class="card-excerpt">
+                                    Hướng dẫn chi tiết cách tự làm mặt nạ ủ tóc từ nguyên liệu thiên nhiên giúp phục hồi hư tổn và mang lại mái tóc chắc khỏe.
+                                </p>
+                                <a href="#" class="read-more">
+                                    Đọc thêm <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="card-img-container">
+                                <span class="category-badge">SỨC KHỎE</span>
+                                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sức khỏe và làm đẹp">
+                            </div>
+                            <div class="card-content">
+                                <div class="post-date">
+                                    <i class="far fa-calendar-alt"></i> 18 Tháng 5, 2024
+                                </div>
+                                <h3 class="card-title">
+                                    <a href="#">Mối Liên Hệ Giữa Chế Độ Ăn Uống Và Làn Da Khỏe Đẹp</a>
+                                </h3>
+                                <p class="card-excerpt">
+                                    Những thực phẩm nên ăn và nên tránh để có làn da sáng khỏe từ bên trong, kết hợp với quy trình chăm sóc da bên ngoài.
+                                </p>
+                                <a href="#" class="read-more">
+                                    Đọc thêm <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="swiper-slide">
+                        <div class="news-card">
+                            <div class="card-img-container">
+                                <span class="category-badge">XU HƯỚNG</span>
+                                <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Xu hướng làm đẹp 2024">
+                            </div>
+                            <div class="card-content">
+                                <div class="post-date">
+                                    <i class="far fa-calendar-alt"></i> 15 Tháng 5, 2024
+                                </div>
+                                <h3 class="card-title">
+                                    <a href="#">Dự Đoán Xu Hướng Làm Đẹp Năm 2024: Tối Giản Và Bền Vững</a>
+                                </h3>
+                                <p class="card-excerpt">
+                                    Các xu hướng làm đẹp mới tập trung vào sự tối giản, bền vững và sử dụng công nghệ xanh trong ngành mỹ phẩm.
+                                </p>
+                                <a href="#" class="read-more">
+                                    Đọc thêm <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="swiper-pagination"></div>
+
+                <!-- Navigation -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+
+            <!-- Nút xem tất cả -->
+            <div class="text-center mt-4">
+                <a href="#" class="view-all-btn">
+                    Xem tất cả bài viết <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
     <!-- Newsletter Section -->
     <section class="newsletter-section">
         <div class="container">
@@ -701,7 +850,7 @@
                 <div class="payment-icons">
                     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/MasterCard_Logo.svg/200px-MasterCard_Logo.svg.png" alt="Mastercard" class="payment-icon">
                     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/200px-Visa_Inc._logo.svg.png" alt="Visa" class="payment-icon">
-                    <img src="https://upload.wikimedia.org/wikipedia/vi/f/fe/Logo_JCB.svg" alt="JCB" class="payment-icon">
+                    <!-- <img src="https://commons.wikimedia.org/wiki/File:PayPal.svg#/media/File:PayPal_Logo_Icon_2014.svg" alt="JCB" class="payment-icon"> -->
                 </div>
             </div>
         </div>

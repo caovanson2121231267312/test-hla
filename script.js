@@ -436,3 +436,112 @@ document.addEventListener('keydown', (e) => {
 console.log('%c🌿 H\'LADA - Mỹ phẩm thiên nhiên an lành', 'color: #5B8458; font-size: 16px; font-weight: bold;');
 console.log('%cWebsite được phát triển với ❤️', 'color: #CAB469; font-size: 12px;');
 console.log('%cKeyboard shortcuts: Esc (close modals), Ctrl+K (search)', 'color: #6b7f5a; font-size: 10px;');
+
+
+
+        // Khởi tạo Swiper
+        const swiper = new Swiper('.news-swiper', {
+            // Số lượng card hiển thị
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            speed: 600,
+            
+            // Tự động chuyển
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            
+            // Pagination
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            
+            // Navigation
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            
+            // Breakpoints responsive
+            breakpoints: {
+                576: {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 25,
+                },
+                992: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+                1200: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                }
+            }
+        });
+
+        // Tự động điều chỉnh chiều cao card
+        function adjustCardHeights() {
+            const cards = document.querySelectorAll('.news-card');
+            let maxHeight = 0;
+            
+            // Reset chiều cao
+            cards.forEach(card => {
+                card.style.height = 'auto';
+            });
+            
+            // Tìm chiều cao lớn nhất trong mỗi nhóm (mỗi slide)
+            document.querySelectorAll('.swiper-slide').forEach(slide => {
+                const card = slide.querySelector('.news-card');
+                if (card) {
+                    const cardHeight = card.offsetHeight;
+                    if (cardHeight > maxHeight) {
+                        maxHeight = cardHeight;
+                    }
+                }
+            });
+            
+            // Áp dụng chiều cao bằng nhau
+            cards.forEach(card => {
+                card.style.height = maxHeight + 'px';
+            });
+        }
+
+        // Chạy khi tải trang và khi thay đổi kích thước
+        window.addEventListener('load', adjustCardHeights);
+        window.addEventListener('resize', adjustCardHeights);
+        swiper.on('slideChange', adjustCardHeights);
+
+
+        var swiper1 = new Swiper(".mySwiper", {
+            slidesPerView: 1, // Mặc định mobile hiện 1 ảnh (hoặc 2 nếu muốn)
+            spaceBetween: 20, // Khoảng cách giữa các ảnh
+            loop: true, // Lặp lại vô tận
+            autoplay: {
+                delay: 3000, // Tự chạy sau 3s
+                disableOnInteraction: false,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            // Responsive Breakpoints
+            breakpoints: {
+                576: {
+                    slidesPerView: 2, // Trên điện thoại ngang/tablet nhỏ hiện 2 ảnh
+                    spaceBetween: 20,
+                },
+                992: {
+                    slidesPerView: 4, // Trên máy tính hiện 4 ảnh
+                    spaceBetween: 30,
+                },
+            },
+        });

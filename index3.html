@@ -3,206 +3,917 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cam kết từ H'LADA - Có nền sau</title>
+    <title>H'LADA - Mỹ Phẩm Thiên Nhiên Cao Cấp</title>
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --primary-color: #5a6c55; /* Màu xanh rêu của nút */
-            --text-heading: #4a4a4a;
-            --text-body: #555555;
+            --color-cream: #f9f7f1;
+            --color-green: #3a8b7e;
+            --color-light-green: #e8f4f2;
+            --color-dark-green: #2a6a5f;
+            --color-gold: #d4af37;
+            --color-light-gold: #f9e6a6;
+            --color-text: #333333;
+            --color-text-light: #666666;
+            --color-white: #ffffff;
         }
 
         body {
-            font-family: 'Lato', sans-serif;
+            font-family: 'Inter', sans-serif;
+            color: var(--color-text);
+            background-color: var(--color-cream);
             overflow-x: hidden;
         }
 
-        /* --- CẬP NHẬT QUAN TRỌNG Ở ĐÂY: THÊM ẢNH NỀN CHO SECTION --- */
-        .commitment-section {
-            padding: 100px 0;
-            position: relative;
-            /* Kỹ thuật chồng nền: Lớp gradient trắng mờ ở trên + Ảnh nền lá cây ở dưới */
-            background-image: 
-                linear-gradient(to right, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.6) 100%), /* Lớp phủ làm sáng ảnh */
-                url('https://img.freepik.com/free-photo/abstract-blur-green-color-for-background_1339-74612.jpg?w=1380&t=st=1704816000'); /* Ảnh nền lá cây mờ (Placeholder) */
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed; /* Tạo hiệu ứng parallax nhẹ khi cuộn (tùy chọn) */
+        h1, h2, h3, h4, .display-font {
+            font-family: 'Playfair Display', serif;
         }
 
-        /* Tiêu đề nhỏ */
-        .sub-heading {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            color: var(--text-heading);
-            margin-bottom: 15px;
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        /* Câu trích dẫn lớn */
-        .main-quote {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            color: #333;
-            line-height: 1.3;
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- SECTION HEADER STYLES --- */
+        .section-header {
+            text-align: center;
             margin-bottom: 40px;
             position: relative;
-            z-index: 1;
-        }
-        
-        /* Dấu ngoặc kép trang trí */
-        .quote-mark-start {
-            font-family: serif;
-            font-size: 5rem;
-            color: #b8c4b4; /* Màu xanh nhạt cho dấu ngoặc */
-            position: absolute;
-            top: -40px;
-            left: -35px;
-            z-index: -1;
-            opacity: 0.5;
-        }
-        .quote-mark-end {
-            font-family: serif;
-            font-size: 5rem;
-            color: #b8c4b4;
-            line-height: 0;
-            position: relative;
-            top: 20px;
-            margin-left: 10px;
-            opacity: 0.5;
+            padding-bottom: 15px;
         }
 
-        /* Danh sách cam kết */
-        .commitment-list {
-            list-style: none;
-            padding-left: 15px;
-            margin-bottom: 50px;
-        }
-
-        .commitment-list li {
-            font-size: 1.15rem;
-            color: var(--text-body);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            font-weight: 400;
-        }
-
-        /* Dấu chấm đầu dòng tùy chỉnh */
-        .commitment-list li::before {
-            content: "•";
-            color: var(--text-body);
-            font-size: 1.8rem;
-            line-height: 1;
-            margin-right: 15px;
-            position: relative;
-            top: -2px;
-        }
-
-        /* Nút bấm */
-        .btn-custom {
-            background-color: var(--primary-color);
-            color: #fff;
-            border: none;
-            padding: 15px 40px;
-            border-radius: 50px;
-            font-size: 1.1rem;
+        .section-header h2 {
+            color: var(--color-green);
             font-weight: 700;
-            transition: all 0.3s;
-            text-decoration: none;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
             display: inline-block;
         }
 
-        .btn-custom:hover {
-            background-color: #455241;
-            color: #fff;
-            box-shadow: 0 5px 20px rgba(90, 108, 85, 0.4);
-            transform: translateY(-2px);
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-green), var(--color-gold));
+            border-radius: 2px;
         }
 
-        /* Phần hình ảnh cô gái */
-        .image-wrapper {
+        .section-subtitle {
+            color: var(--color-text-light);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 20px auto 0;
+            line-height: 1.6;
+        }
+
+        /* --- PHẦN 1: TRIẾT LÝ (REDESIGNED) --- */
+        .philosophy-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--color-white) 0%, var(--color-light-green) 100%);
             position: relative;
+            overflow: hidden;
+        }
+
+        .philosophy-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, rgba(255,255,255,0) 70%);
+        }
+
+        .philosophy-title {
+            font-size: 3rem;
+            color: var(--color-dark-green);
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .philosophy-title::before {
+            content: '"';
+            position: absolute;
+            top: -40px;
+            left: -20px;
+            font-size: 5rem;
+            color: var(--color-light-gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .philosophy-title::after {
+            content: '"';
+            position: absolute;
+            bottom: -60px;
+            right: -20px;
+            font-size: 5rem;
+            color: var(--color-light-gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .philosophy-card {
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
             height: 100%;
+            box-shadow: 0 10px 30px rgba(58, 139, 126, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(232, 244, 242, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .philosophy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--color-green), var(--color-gold));
+        }
+
+        .philosophy-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(58, 139, 126, 0.15);
+            border-color: var(--color-gold);
+        }
+
+        .philosophy-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-light-green), var(--color-white));
+            border-radius: 50%;
             display: flex;
             align-items: center;
-            justify-content: flex-end; /* Căn ảnh sang phải */
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: var(--color-green);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.4s;
         }
 
-        .hero-image {
+        .philosophy-card:hover .philosophy-icon {
+            background: linear-gradient(135deg, var(--color-green), var(--color-dark-green));
+            color: var(--color-white);
+            transform: scale(1.1) rotate(5deg);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .philosophy-card h3 {
+            font-size: 1.5rem;
+            color: var(--color-dark-green);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .philosophy-card p {
+            color: var(--color-text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+            max-width: 250px;
+            margin: 0 auto;
+        }
+
+        /* --- PHẦN 2: CHỨNG NHẬN (REDESIGNED) --- */
+        .certification-section {
+            padding: 100px 0;
+            background-color: var(--color-white);
+            position: relative;
+        }
+
+        .certification-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            max-width: 550px;
-            height: auto;
-            /* Để giống mẫu nhất, bạn cần một ảnh PNG tách nền */
-            /* Nếu dùng ảnh JPG đè lên nền thì trông sẽ hơi cứng */
-            object-fit: cover;
-            filter: drop-shadow(5px 5px 15px rgba(0,0,0,0.1)); /* Đổ bóng nhẹ cho ảnh nổi lên */
+            height: 100px;
+            background: linear-gradient(to bottom, var(--color-cream), transparent);
         }
 
-        /* Responsive cho Mobile */
-        @media (max-width: 991px) {
-            .commitment-section {
-                padding: 60px 0;
-                text-align: center; /* Căn giữa nội dung trên mobile */
+        .cert-card {
+            background: var(--color-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            height: 100%;
+            border: 1px solid rgba(232, 244, 242, 0.5);
+        }
+
+        .cert-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(58, 139, 126, 0.15);
+        }
+
+        .cert-image-container {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cert-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .cert-card:hover .cert-image-container img {
+            transform: scale(1.05);
+        }
+
+        .cert-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--color-gold);
+            color: var(--color-white);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 5px 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .cert-content {
+            padding: 25px;
+        }
+
+        .brand-label {
+            color: var(--color-green);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-label i {
+            color: var(--color-gold);
+        }
+
+        .cert-title {
+            color: var(--color-text);
+            font-weight: 700;
+            font-size: 1.2rem;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .cert-desc {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        /* --- PHẦN 3: CAM KẾT (REDESIGNED) --- */
+        .commitment-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--color-light-green) 0%, var(--color-cream) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .commitment-section::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(58, 139, 126, 0.03) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+
+        .commitment-card {
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(58, 139, 126, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .commitment-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(58, 139, 126, 0.15);
+            border-color: var(--color-gold);
+        }
+
+        .commitment-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-light-green), var(--color-white));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+            color: var(--color-green);
+            border: 3px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s;
+        }
+
+        .commitment-card:hover .commitment-icon {
+            background: linear-gradient(135deg, var(--color-green), var(--color-dark-green));
+            color: var(--color-white);
+            transform: scale(1.1);
+            border-color: var(--color-gold);
+        }
+
+        .commitment-text {
+            font-size: 1.4rem;
+            color: var(--color-dark-green);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        .commitment-desc {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 250px;
+            margin: 0 auto;
+        }
+
+        .section-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--color-text-light);
+            text-align: center;
+            max-width: 700px;
+            margin: 30px auto 60px;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .section-quote::before {
+            content: '❝';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            font-size: 3rem;
+            color: var(--color-gold);
+            opacity: 0.5;
+        }
+
+        .section-quote::after {
+            content: '❞';
+            position: absolute;
+            bottom: -40px;
+            right: 0;
+            font-size: 3rem;
+            color: var(--color-gold);
+            opacity: 0.5;
+        }
+
+        /* --- PHẦN 4: REVIEW (REDESIGNED) --- */
+        .review-section {
+            padding: 100px 0;
+            background-color: var(--color-white);
+            position: relative;
+        }
+
+        .review-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--color-cream), transparent);
+        }
+
+        .review-swiper {
+            padding: 20px 10px 60px;
+            position: relative;
+        }
+
+        .review-card {
+            background: var(--color-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            height: 100%;
+            border: 1px solid rgba(232, 244, 242, 0.5);
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(58, 139, 126, 0.15);
+        }
+
+        .review-image {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .review-card:hover .review-image {
+            transform: scale(1.05);
+        }
+
+        .review-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .review-text {
+            color: var(--color-text);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-style: italic;
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .review-text::before {
+            content: '❝';
+            position: absolute;
+            top: -10px;
+            left: -5px;
+            font-size: 1.5rem;
+            color: var(--color-gold);
+        }
+
+        .review-text::after {
+            content: '❞';
+            position: absolute;
+            bottom: -15px;
+            right: -5px;
+            font-size: 1.5rem;
+            color: var(--color-gold);
+        }
+
+        .review-author {
+            color: var(--color-green);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Swiper Navigation */
+        .review-swiper .swiper-button-next,
+        .review-swiper .swiper-button-prev {
+            background: var(--color-white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            color: var(--color-green);
+            transition: all 0.3s;
+            top: 45%;
+        }
+
+        .review-swiper .swiper-button-next:hover,
+        .review-swiper .swiper-button-prev:hover {
+            background: var(--color-green);
+            color: var(--color-white);
+            transform: scale(1.1);
+        }
+
+        .review-swiper .swiper-button-prev {
+            left: -25px;
+        }
+
+        .review-swiper .swiper-button-next {
+            right: -25px;
+        }
+
+        .review-swiper .swiper-pagination-bullet {
+            background: var(--color-green);
+            opacity: 0.3;
+            width: 10px;
+            height: 10px;
+            transition: all 0.3s;
+        }
+
+        .review-swiper .swiper-pagination-bullet-active {
+            opacity: 1;
+            width: 30px;
+            border-radius: 10px;
+            background: var(--color-green);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 1200px) {
+            .philosophy-title { font-size: 2.5rem; }
+            .section-header h2 { font-size: 2.2rem; }
+        }
+
+        @media (max-width: 992px) {
+            .philosophy-section,
+            .certification-section,
+            .commitment-section,
+            .review-section {
+                padding: 70px 0;
             }
-            .main-quote {
-                font-size: 2rem;
+            
+            .philosophy-title { font-size: 2.2rem; }
+            .section-header h2 { font-size: 2rem; }
+            
+            .review-swiper .swiper-button-next,
+            .review-swiper .swiper-button-prev {
+                display: none;
             }
-             .quote-mark-start {
-                left: -10px;
-                top: -30px;
-                font-size: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .philosophy-title { font-size: 1.8rem; }
+            .section-header h2 { font-size: 1.7rem; }
+            .section-quote { font-size: 1.1rem; }
+            
+            .philosophy-title::before,
+            .philosophy-title::after {
+                font-size: 3rem;
             }
-            .commitment-list {
-                display: inline-block;
-                text-align: left; /* Danh sách vẫn căn trái cho dễ đọc */
-                margin-top: 20px;
+            
+            .philosophy-card,
+            .cert-card,
+            .commitment-card,
+            .review-card {
+                margin-bottom: 30px;
             }
-            .image-wrapper {
-                justify-content: center;
-                margin-top: 50px;
+        }
+
+        @media (max-width: 576px) {
+            .philosophy-section,
+            .certification-section,
+            .commitment-section,
+            .review-section {
+                padding: 50px 0;
             }
+            
+            .philosophy-title { font-size: 1.6rem; }
+            .section-header h2 { font-size: 1.5rem; }
         }
     </style>
 </head>
 <body>
 
+    <!-- PHẦN 1: TRIẾT LÝ -->
+    <section class="philosophy-section">
+        <div class="container">
+            <h2 class="philosophy-title animate-on-scroll">Triết lý chăm da an lành</h2>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4 animate-on-scroll">
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Dịu nhẹ cho làn da</h3>
+                        <p>Không gây kích ứng – dùng được lâu dài. Thành phần 100% từ thiên nhiên, không chất bảo quản độc hại.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4 animate-on-scroll">
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h3>Thư giãn cho cơ thể</h3>
+                        <p>Chăm da là một nghi thức nghỉ ngơi. Mùi hương thiên nhiên giúp thư giãn tinh thần, giảm căng thẳng.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4 animate-on-scroll">
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>An yên cho tâm trí</h3>
+                        <p>Đẹp không áp lực – an tâm khi dùng mỗi ngày. Vẻ đẹp bền vững, an yên từ bên trong.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHẦN 2: CHỨNG NHẬN -->
+    <section class="certification-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Chứng nhận chất lượng</h2>
+                <p class="section-subtitle">Cam kết minh bạch về thành phần và chất lượng sản phẩm</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 animate-on-scroll">
+                    <div class="cert-card">
+                        <div class="cert-image-container">
+                            <span class="cert-badge">Chính hãng</span>
+                            <img src="https://images.unsplash.com/photo-1587855044158-21a5b2d6b3c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chứng nhận Bộ Y Tế">
+                        </div>
+                        <div class="cert-content">
+                            <div class="brand-label">
+                                <i class="fas fa-certificate"></i> Harinas Official
+                            </div>
+                            <h3 class="cert-title">Giấy công bố mỹ phẩm</h3>
+                            <p class="cert-desc">Chứng nhận từ Bộ Y Tế Việt Nam, đảm bảo an toàn cho người sử dụng.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 animate-on-scroll">
+                    <div class="cert-card">
+                        <div class="cert-image-container">
+                            <span class="cert-badge">Organic</span>
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chứng nhận Organic">
+                        </div>
+                        <div class="cert-content">
+                            <div class="brand-label">
+                                <i class="fas fa-seedling"></i> Harinas Organic
+                            </div>
+                            <h3 class="cert-title">Chứng nhận hữu cơ</h3>
+                            <p class="cert-desc">100% thành phần hữu cơ, không biến đổi gen, không thuốc trừ sâu.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 animate-on-scroll">
+                    <div class="cert-card">
+                        <div class="cert-image-container">
+                            <span class="cert-badge">Cruelty-Free</span>
+                            <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Không thử nghiệm động vật">
+                        </div>
+                        <div class="cert-content">
+                            <div class="brand-label">
+                                <i class="fas fa-paw"></i> Harinas Compassion
+                            </div>
+                            <h3 class="cert-title">Không thử nghiệm động vật</h3>
+                            <p class="cert-desc">Cam kết không thử nghiệm trên động vật, bảo vệ môi trường và sinh vật.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 animate-on-scroll">
+                    <div class="cert-card">
+                        <div class="cert-image-container">
+                            <span class="cert-badge">Premium</span>
+                            <img src="https://images.unsplash.com/photo-1556228578-9c360e1d8d34?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chứng nhận chất lượng cao">
+                        </div>
+                        <div class="cert-content">
+                            <div class="brand-label">
+                                <i class="fas fa-award"></i> Harinas Premium
+                            </div>
+                            <h3 class="cert-title">Chất lượng cao cấp</h3>
+                            <p class="cert-desc">Quy trình sản xuất khép kín, tiêu chuẩn chất lượng quốc tế.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHẦN 3: CAM KẾT -->
     <section class="commitment-section">
         <div class="container">
-            <div class="row align-items-center">
+            <div class="section-header animate-on-scroll">
+                <h2>Cam kết từ H'LADA</h2>
+                <p class="section-subtitle">Vẻ đẹp bền vững bắt đầu từ sự chân thành</p>
+            </div>
+            
+            <p class="section-quote animate-on-scroll">"Chăm sóc da là cách bạn yêu thương chính mình mỗi ngày."</p>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-4 col-md-6 mb-4 animate-on-scroll">
+                    <div class="commitment-card">
+                        <div class="commitment-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="commitment-text">Yêu bản thân nhẹ nhàng</h3>
+                        <p class="commitment-desc">Chúng tôi tin rằng vẻ đẹp thực sự bắt nguồn từ việc yêu thương và chấp nhận bản thân.</p>
+                    </div>
+                </div>
                 
-                <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
-                    <h3 class="sub-heading">Cam kết từ H'LADA</h3>
+                <div class="col-lg-4 col-md-6 mb-4 animate-on-scroll">
+                    <div class="commitment-card">
+                        <div class="commitment-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="commitment-text">Vẻ đẹp an toàn</h3>
+                        <p class="commitment-desc">Cam kết 100% thành phần tự nhiên, không chất độc hại, an toàn cho mọi loại da.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4 animate-on-scroll">
+                    <div class="commitment-card">
+                        <div class="commitment-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3 class="commitment-text">Chọn vẻ đẹp bền vững</h3>
+                        <p class="commitment-desc">Bao bì tái chế, thành phần tự nhiên, bảo vệ môi trường và tương lai bền vững.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHẦN 4: REVIEW -->
+    <section class="review-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Cảm nhận từ khách hàng</h2>
+                <p class="section-subtitle">Hàng ngàn phụ nữ đã tìm thấy vẻ đẹp tự nhiên cùng H'LADA</p>
+            </div>
+            
+            <div class="review-swiper swiper animate-on-scroll">
+                <div class="swiper-wrapper">
+                    <!-- Review 1 -->
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Khách hàng Hương Lan" class="review-image">
+                            <div class="review-content">
+                                <p class="review-text">"Da mình nhạy cảm, dùng nhiều sản phẩm bị kích ứng. Từ khi dùng H'LADA, da êm dịu hẳn, không còn mẩn đỏ."</p>
+                                <p class="review-author">- Chị Hương Lan, 32 tuổi</p>
+                            </div>
+                        </div>
+                    </div>
                     
-                    <div style="position: relative; display: inline-block;">
-                        <span class="quote-mark-start">“</span>
-                        <h2 class="main-quote">
-                            Chăm sóc da là cách bạn <br> 
-                            yêu thương chính mình.
-                            <span class="quote-mark-end">”</span>
-                        </h2>
+                    <!-- Review 2 -->
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Khách hàng Minh Anh" class="review-image">
+                            <div class="review-content">
+                                <p class="review-text">"Mình yêu mùi hương thiên nhiên của sản phẩm. Mỗi lần skincare là một lần thư giãn, như được đi spa tại nhà."</p>
+                                <p class="review-author">- Chị Minh Anh, 28 tuổi</p>
+                            </div>
+                        </div>
                     </div>
-
-                    <ul class="commitment-list">
-                        <li>Phụ nữ yêu bản thân nhẹ nhàng</li>
-                        <li>Vẻ đẹp an toàn</li>
-                        <li>Chọn vẻ đẹp bền vững</li>
-                    </ul>
-
-                    <a href="#" class="btn-custom">Tìm hiểu thêm</a>
-                </div>
-
-                <div class="col-lg-6 col-md-12">
-                    <div class="image-wrapper">
-                        <img src="https://img.freepik.com/free-photo/young-woman-looking-down-touching-her-shoulder_144627-74212.jpg?w=740&t=st=1704816500" alt="Woman Skincare" class="hero-image rounded-4">
+                    
+                    <!-- Review 3 -->
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Khách hàng Thu Hà" class="review-image">
+                            <div class="review-content">
+                                <p class="review-text">"Sau 3 tháng sử dụng, da mình sáng và đều màu hẳn. Các vết thâm mụn cũ cũng mờ đi trông thấy."</p>
+                                <p class="review-author">- Chị Thu Hà, 35 tuổi</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 4 -->
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Khách hàng Ngọc Trâm" class="review-image">
+                            <div class="review-content">
+                                <p class="review-text">"Mình đặc biệt ấn tượng với cam kết bền vững của H'LADA. Đẹp cho mình mà còn đẹp cho cả Trái Đất."</p>
+                                <p class="review-author">- Chị Ngọc Trâm, 30 tuổi</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 5 -->
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Khách hàng Thanh Thảo" class="review-image">
+                            <div class="review-content">
+                                <p class="review-text">"Là mẹ bỉm sữa, mình cần sản phẩm lành tính. H'LADA đã trở thành lựa chọn tin cậy của mình suốt 2 năm qua."</p>
+                                <p class="review-author">- Chị Thanh Thảo, 29 tuổi</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
+                
+                <!-- Pagination -->
+                <div class="swiper-pagination"></div>
+                
+                <!-- Navigation -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
             </div>
         </div>
     </section>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // Initialize Swiper
+        const reviewSwiper = new Swiper('.review-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            speed: 800,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                576: {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 25,
+                },
+                992: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                }
+            }
+        });
+
+        // Scroll Animation
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        // Initial animation check
+        animateOnScroll();
+
+        // Listen for scroll events
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Add hover effect to cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.philosophy-card, .cert-card, .commitment-card, .review-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+        });
+    </script>
 </body>
 </html>
